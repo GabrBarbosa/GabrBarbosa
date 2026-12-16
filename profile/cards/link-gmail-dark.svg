@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 48" width="290" height="48" role="img" aria-label="gabrielri257@gmail.com"><style>text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.q{animation:q 16s infinite both}.n{animation:n 16s infinite both}.t{animation:t .5s both}.d{animation:d 16s infinite both}.l{animation:l 2.4s linear both}
+@keyframes q{0%{opacity:0}2%,92%{opacity:1}95%,100%{opacity:0}}
+@keyframes n{0%,4%{opacity:1}14%,94%{opacity:0}100%{opacity:1}}
+@keyframes d{0%{opacity:0;transform:translateY(-26px)}2.5%,92%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+@keyframes t{from{opacity:0}to{opacity:1}}@keyframes l{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.n{opacity:0}}</style><rect x=".5" y=".5" width="289" height="47" rx="10" fill="#0a101c" stroke="#1c2b45"/><path transform="translate(18 14) scale(.83)" fill="#58a6ff" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/><text x="50" y="29" font-size="15" fill="#e6edf3" >gabrielri257@gmail.com</text></svg>

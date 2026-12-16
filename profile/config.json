@@ -1,0 +1,175 @@
+{
+ "login": "GabrBarbosa",
+ "nome": "GABRIEL",
+ "cargo": "Desenvolvedor de Sistemas",
+ "foco": "front-end, UI/UX e automação",
+ "local": "Picos, PI",
+ "recorteFoto": {
+  "x": 110,
+  "y": 4,
+  "lado": 244
+ },
+ "sobre": [
+  [
+   "feat: telas e integrações do checkout da ISESMT",
+   "dez 2026"
+  ],
+  [
+   "feat: painel que cruza anúncio, lead e venda",
+   "dez 2026"
+  ],
+  [
+   "build: app de cursos nas lojas, em React Native e Expo",
+   "dez 2026"
+  ],
+  [
+   "feat: assistentes de IA que respondem com base em documentos",
+   "nov 2026"
+  ],
+  [
+   "feat: sites dos softwares de SST da ISESMT",
+   "2026"
+  ],
+  [
+   "init: desenvolvedor de sistemas na ISESMT",
+   "dez 2025"
+  ]
+ ],
+ "stack": [
+  [
+   "typescript",
+   "TypeScript",
+   "#3178C6"
+  ],
+  [
+   "javascript",
+   "JavaScript",
+   "#F7DF1E"
+  ],
+  [
+   "react",
+   "React",
+   "#61DAFB"
+  ],
+  [
+   "nextdotjs",
+   "Next.js",
+   "fg"
+  ],
+  [
+   "tailwindcss",
+   "Tailwind",
+   "#06B6D4"
+  ],
+  [
+   "vite",
+   "Vite",
+   "#8B7BFF"
+  ],
+  [
+   "expo",
+   "Expo",
+   "fg"
+  ],
+  [
+   "framer",
+   "Motion",
+   "#2F8BFF"
+  ],
+  [
+   "nodedotjs",
+   "Node.js",
+   "#5FA04E"
+  ],
+  [
+   "express",
+   "Express",
+   "fg"
+  ],
+  [
+   "python",
+   "Python",
+   "#3F86C0"
+  ],
+  [
+   "prisma",
+   "Prisma",
+   "fg"
+  ],
+  [
+   "postgresql",
+   "PostgreSQL",
+   "#4F7FC4"
+  ],
+  [
+   "supabase",
+   "Supabase",
+   "#3FCF8E"
+  ],
+  [
+   "docker",
+   "Docker",
+   "#2496ED"
+  ],
+  [
+   "openai",
+   "OpenAI",
+   "fg"
+  ]
+ ],
+ "pullRequests": 283,
+ "projetos": [
+  {
+   "id": "avalianr17",
+   "nome": "AvaliaNR17",
+   "desc": [
+    "Criação da página: layout, planos,",
+    "versão mobile e popup de lead"
+   ],
+   "tech": "React · Vite · Tailwind",
+   "url": "https://avalianr17.com.br"
+  },
+  {
+   "id": "gerenciasst",
+   "nome": "GerenciaSST",
+   "desc": [
+    "Página de demonstração: layout, menu",
+    "mobile, comparativo e planos"
+   ],
+   "tech": "Next.js · React · Tailwind",
+   "url": "https://www.gerenciasst.com.br/demo-gerencia"
+  },
+  {
+   "id": "avalianr01",
+   "nome": "Avalia NR-01",
+   "desc": [
+    "Site e páginas de campanha, com",
+    "popup de lead ligado ao CRM"
+   ],
+   "tech": "React · Vite · HeroUI",
+   "url": "https://avalianr01.com.br"
+  },
+  {
+   "id": "isesmtead",
+   "nome": "ISESMT EaD",
+   "desc": [
+    "Redesenho da página de vendas,",
+    "versão mobile e popup de lead"
+   ],
+   "tech": "React · Vite · Tailwind",
+   "url": "https://isesmtead.com.br"
+  }
+ ],
+ "links": [
+  [
+   "instagram",
+   "@gabriel.ribeirob",
+   "https://instagram.com/gabriel.ribeirob"
+  ],
+  [
+   "gmail",
+   "gabrielri257@gmail.com",
+   "mailto:gabrielri257@gmail.com"
+  ]
+ ]
+}
