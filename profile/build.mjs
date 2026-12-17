@@ -31,23 +31,27 @@ function foto() {
     const a=x>=bpp?px[y*st+x-bpp]:0, u=y?px[(y-1)*st+x]:0, c=x>=bpp&&y?px[(y-1)*st+x-bpp]:0, pa=Math.abs(u-c), pb=Math.abs(a-c), pc=Math.abs(a+u-2*c);
     px[y*st+x] = raw[y*(st+1)+1+x] + [0,a,u,(a+u)>>1,pa<=pb&&pa<=pc?a:pb<=pc?u:c][f]; } }
   // fundo: preenche a partir das bordas enquanto o pixel for azulado
-  const bg = new Uint8Array(w*h), q = []; const az = k => px[k*bpp+2]-px[k*bpp] > 22;
+  const bg = new Uint8Array(w*h), q = []; const az = k => px[k*bpp+2]-px[k*bpp] > 45; // 45 separa o fundo sem entrar na gravata azul
   for (let k=0;k<w;k++) q.push(k); for (let y=0;y<h;y++) q.push(y*w, y*w+w-1);
   while (q.length) { const k=q.pop(); if (k<0||k>=w*h||bg[k]||!az(k)) continue; bg[k]=1; if (k%w) q.push(k-1); if (k%w<w-1) q.push(k+1); q.push(k-w,k+w); }
   const {x:cx,y:cy,lado} = C.recorteFoto, N=40, g=[];
   for (let r=0;r<N;r++) for (let c=0;c<N;c++) { let s=0,m=0,f=0;
-    for (let y=cy+r*lado/N|0;y<cy+(r+1)*lado/N;y++) for (let x=cx+c*lado/N|0;x<cx+(c+1)*lado/N;x++) { if (x>=w||y>=h) continue; m++; const k=y*w+x; if (bg[k]) {f++;continue;} s+=.3*px[k*bpp]+.59*px[k*bpp+1]+.11*px[k*bpp+2]; }
+    for (let y=cy+r*lado/N|0;y<cy+(r+1)*lado/N;y++) for (let x=cx+c*lado/N|0;x<cx+(c+1)*lado/N;x++) { if (x>=w||y>=h) continue; m++; const k=y*w+x; if (bg[k]) {f++;continue;} s+=.2126*px[k*bpp]+.7152*px[k*bpp+1]+.0722*px[k*bpp+2]; }
     g.push(f>m/2 ? -1 : s/(m-f)); }
-  return g;
+  // nitidez: realça cada célula contra a média das vizinhas, para olhos e óculos não sumirem
+  const n = g.map((v,i)=>{ if (v<0) return v; let s=0,k=0; for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++) { const rr=(i/N|0)+dr, cc=i%N+dc, j=rr*N+cc; if (rr<0||cc<0||rr>=N||cc>=N||g[j]<0) continue; s+=g[j]; k++; } return v+.9*(v-s/k); });
+  // tons por faixa: cada um dos 6 tons cobre uma fatia da figura, em vez de limites fixos
+  const o = n.filter(v=>v>=0).sort((a,b)=>a-b), th = [.3,.45,.6,.76,.9].map(p=>o[Math.floor(p*(o.length-1))]);
+  return n.map(v=>v<0?-1:th.filter(t=>v>=t).length);
 }
-const F = foto(), nivel = v => v<52?0:v<88?1:v<122?2:v<150?3:v<182?4:5;
+const F = foto();
 const G = { G:['01110','10001','10000','10111','10001','10001','01110'],A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','10001','11110','10001','10001','11110'],R:['11110','10001','10001','11110','10100','10010','10001'],I:['111','010','010','010','010','010','111'],E:['11111','10000','10000','11110','10000','10000','11111'],L:['10000','10000','10000','10000','10000','10000','11111'] };
 
 const cards = {
   header(p) { seed=7; let b=''; const lote={};
-    F.forEach((v,i)=>{ const x=24+(i%40)*5.2, y=24+(i/40|0)*5.2; if (v<0) { if (rnd()<.0) return; return; } const k=nivel(v)+'_'+(rnd()*14|0); (lote[k]??=[]).push(`M${x.toFixed(1)} ${y.toFixed(1)}h4.4v4.4h-4.4z`); });
-    b += `<rect x="20" y="20" width="216" height="216" rx="8" fill="${p.vazio}" opacity=".45"/>`;
-    for (const [k,d] of Object.entries(lote)) { const [n,t]=k.split('_'); b+=`<path class="q" style="animation-delay:${(t*.11).toFixed(2)}s" fill="${p.foto[n]}" d="${d.join('')}"/>`; }
+    F.forEach((v,i)=>{ const x=24+(i%40)*5.2, y=24+(i/40|0)*5.2; const k=(v<0?'v':v)+'_'+(rnd()*14|0); (lote[k]??=[]).push(`M${x.toFixed(1)} ${y.toFixed(1)}h4.4v4.4h-4.4z`); });
+    
+    for (const [k,d] of Object.entries(lote)) { const [n,t]=k.split('_'); b+=n==='v'?`<path fill="${p.vazio}" d="${d.join('')}"/>`:`<path class="q" style="animation-delay:${(t*.11).toFixed(2)}s" fill="${p.foto[n]}" d="${d.join('')}"/>`; }
     const on=new Set(); let c0=2; for (const L of C.nome) { G[L].forEach((l,r)=>[...l].forEach((v,c)=>v==='1'&&on.add((c0+c)+','+(r+2)))); c0+=G[L][0].length+1; }
     for (let c=0;c<43;c++) for (let r=0;r<11;r++) { const x=258+c*13.9, y=22+r*13.9; b+=sq(x,y,11.5,p.vazio); if (rnd()<.45) b+=sq(x,y,11.5,p.r[rnd()*4|0],'n',rnd()*.6); if (on.has(c+','+r)) b+=sq(x,y,11.5,rnd()<.22?p.r[3]:p.r[2],'q',.7+rnd()*1.6); }
     b+=tx(258,205,18,p.fg,esc(C.cargo),'font-weight="700"')+tx(258,230,15,p.mut,esc(C.foco+' · '+C.local));
