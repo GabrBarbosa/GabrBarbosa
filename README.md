@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/atividade-light.svg"><img width="100%" src="profile/cards/atividade-dark.svg" alt="2645 contribuições em 12 meses, 283 pull requests, 269 dias com contribuição, maior sequência de 20 dias"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/atividade-light.svg"><img width="100%" src="profile/cards/atividade-dark.svg" alt="3205 contribuições em 12 meses, 376 pull requests, 272 dias com contribuição, maior sequência de 20 dias"></picture>
 </p>
 
 <p align="center">
